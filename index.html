@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cron Explainer — what does this cron expression mean?</title>
+<meta name="description" content="Paste a cron expression and read it in plain English, see the next run times in UTC or Gulf time, and build one with simple menus. Handy for GitHub Actions and servers.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Cron Explainer</h1><p>Read a cron expression in plain English and see when it runs next</p></header>
+<main>
+<section class="card">
+  <input id="expr" aria-label="Cron expression" spellcheck="false" autocomplete="off" value="30 9 * * 0-4">
+  <div class="labels"><span>minute</span><span>hour</span><span>day (month)</span><span>month</span><span>day (week)</span></div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <p class="error" id="err" hidden></p>
+  <div class="chips" id="chips"></div>
+</section>
+<section class="card">
+  <h2>Next runs</h2>
+  <div class="row">
+    <label class="field">Cron runs in<select id="tz"><option value="0">UTC (GitHub Actions, most servers)</option><option value="240">Gulf time UTC+4 (Oman, UAE)</option><option value="180">UTC+3 (Saudi, Qatar, Kuwait, Bahrain)</option><option value="330">India UTC+5:30</option><option value="local">This device's time zone</option></select></label>
+    <label class="field">Show times in<select id="show"><option value="same">Same zone</option><option value="240">Gulf time UTC+4</option><option value="0">UTC</option><option value="local">This device</option></select></label>
+  </div>
+  <ol class="runs" id="runs"></ol>
+</section>
+<section class="card">
+  <h2>Build one</h2>
+  <div class="builder">
+    <label class="field">Repeat<select id="bType"><option value="daily">Every day</option><option value="weekdays">Sunday to Thursday</option><option value="monfri">Monday to Friday</option><option value="weekly">Once a week</option><option value="monthly">Once a month</option><option value="hourly">Every hour</option><option value="minutes">Every N minutes</option></select></label>
+    <label class="field">Time<input id="bTime" type="time" value="09:00"></label>
+    <label class="field">Weekday<select id="bDow"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label>
+    <label class="field">Day of month<input id="bDom" type="number" min="1" max="31" value="1"></label>
+    <label class="field">Every N minutes<input id="bN" type="number" min="1" max="59" value="15"></label>
+  </div>
+  <button class="primary" id="build" type="button">Use this schedule</button>
+  <p class="note">GitHub Actions schedules always run in UTC: choose "Gulf time" above as the display zone to check your local times.</p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/cron-explainer">Source on GitHub</a> · MIT</footer>
+<script src="cron.js"></script><script src="app.js"></script>
+</body></html>

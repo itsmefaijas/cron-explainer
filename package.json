@@ -1,0 +1,1 @@
+{ "name": "cron-explainer", "version": "1.0.0", "private": true, "description": "Cron expression explainer, next-run calculator and builder", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
