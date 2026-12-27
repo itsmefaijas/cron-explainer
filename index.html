@@ -20,6 +20,7 @@
   <div class="labels"><span>minute</span><span>hour</span><span>day (month)</span><span>month</span><span>day (week)</span></div>
   <p class="say" id="say" aria-live="polite"></p>
   <p class="error" id="err" hidden></p>
+  <ul class="warn" id="warn"></ul>
   <div class="chips" id="chips"></div>
 </section>
 <section class="card">
@@ -28,7 +29,28 @@
     <label class="field">Cron runs in<select id="tz"><option value="0">UTC (GitHub Actions, most servers)</option><option value="240">Gulf time UTC+4 (Oman, UAE)</option><option value="180">UTC+3 (Saudi, Qatar, Kuwait, Bahrain)</option><option value="330">India UTC+5:30</option><option value="local">This device's time zone</option></select></label>
     <label class="field">Show times in<select id="show"><option value="same">Same zone</option><option value="240">Gulf time UTC+4</option><option value="0">UTC</option><option value="local">This device</option></select></label>
   </div>
+  <div class="row"><label class="field">How many<select id="count"><option>8</option><option>20</option><option>50</option></select></label></div>
+  <p class="note" id="freq"></p>
   <ol class="runs" id="runs"></ol>
+</section>
+<section class="card">
+  <h2>Write it in local time, get UTC</h2>
+  <p class="note">GitHub Actions reads cron in UTC. Type the schedule as you want it in your own time, and copy the UTC version.</p>
+  <div class="row">
+    <label class="field">My schedule in local time<input id="local" spellcheck="false" autocomplete="off" value="0 9 * * 0-4"></label>
+    <label class="field">My zone<select id="localTz"><option value="240">Gulf time UTC+4 (Oman, UAE)</option><option value="180">UTC+3 (Saudi, Qatar, Kuwait, Bahrain)</option><option value="330">India UTC+5:30</option><option value="local">This device's time zone</option></select></label>
+  </div>
+  <p class="say" id="utcOut"></p>
+  <p class="note" id="utcNote"></p>
+  <div class="row"><button type="button" id="useUtc">Explain this UTC schedule</button><button type="button" id="copyUtc">Copy UTC cron</button></div>
+</section>
+<section class="card">
+  <h2>Copy and paste</h2>
+  <label class="field">GitHub Actions workflow<pre class="code" id="ghSnip"></pre></label>
+  <button type="button" id="copyGh">Copy workflow lines</button>
+  <label class="field">Command for crontab<input id="cmd" spellcheck="false" value="/path/to/script.sh"></label>
+  <pre class="code" id="ctSnip"></pre>
+  <button type="button" id="copyCt">Copy crontab line</button>
 </section>
 <section class="card">
   <h2>Build one</h2>

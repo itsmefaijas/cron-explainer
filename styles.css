@@ -99,3 +99,8 @@ footer a{color:var(--blue);font-weight:600}
 .builder{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
 ol.runs{font-family:ui-monospace,Consolas,monospace}
 .chips button{margin:.2rem}
+
+/* v3 features */
+.warn { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--err); font-size: .9rem; }
+.warn:empty { display: none; }
+pre.code { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .7rem .8rem; font-size: .9rem; margin: .3rem 0 .5rem; }

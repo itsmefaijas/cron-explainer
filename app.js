@@ -14,11 +14,15 @@
   function render() {
     var expr = $('expr').value, c = C.parse(expr);
     $('err').hidden = true;
-    if (!c.ok) { $('say').textContent = ''; $('err').textContent = c.message; $('err').hidden = false; $('runs').textContent = ''; return; }
+    var wl = $('warn'); wl.textContent = ''; C.warnings(expr).forEach(function (w) { var li = document.createElement('li'); li.textContent = w; wl.appendChild(li); });
+    if (!c.ok) { $('say').textContent = ''; $('err').textContent = c.message; $('err').hidden = false; $('runs').textContent = ''; $('freq').textContent = ''; $('ghSnip').textContent = ''; $('ctSnip').textContent = ''; return; }
+    var sn = C.snippets(expr, $('cmd').value.trim()); $('ghSnip').textContent = sn.github; $('ctSnip').textContent = sn.crontab;
     $('say').textContent = C.explain(expr);
     var runOff = offOf($('tz').value), showOff = $('show').value === 'same' ? runOff : offOf($('show').value);
     var ol = $('runs'); ol.textContent = '';
-    C.next(c, Date.now(), 8, runOff).forEach(function (ms) { var li = document.createElement('li'); li.textContent = stamp(ms, showOff); ol.appendChild(li); });
+    var wk = C.countRuns(c, Date.now(), 7, runOff), mo = C.countRuns(c, Date.now(), 30, runOff);
+    $('freq').textContent = 'About ' + (wk.capped ? 'more than ' : '') + wk.runs.toLocaleString() + ' runs a week and ' + (mo.capped ? 'more than ' : '') + mo.runs.toLocaleString() + ' in the next 30 days.';
+    C.next(c, Date.now(), Number($('count').value) || 8, runOff).forEach(function (ms) { var li = document.createElement('li'); li.textContent = stamp(ms, showOff); ol.appendChild(li); });
     try { history.replaceState(null, '', '?cron=' + encodeURIComponent(expr)); } catch (e) {}
   }
   $('build').addEventListener('click', function () {
@@ -34,6 +38,19 @@
     }
     $('expr').value = e; render();
   });
+  function convert() {
+    var r = C.toUtc($('local').value, offOf($('localTz').value));
+    $('utcOut').textContent = r.ok ? r.expr : ''; $('utcNote').textContent = r.ok ? r.note + ' ' + C.explain(r.expr).replace(/\.$/, '') + ' UTC.' : r.message;
+    $('utcNote').className = r.ok ? 'note' : 'error'; $('useUtc').disabled = $('copyUtc').disabled = !r.ok;
+  }
+  function copy(text, btn) { if (!navigator.clipboard) return; navigator.clipboard.writeText(text).then(function () { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1200); }); }
+  ['local', 'localTz'].forEach(function (id) { $(id).addEventListener('input', convert); $(id).addEventListener('change', convert); });
+  $('useUtc').addEventListener('click', function () { $('expr').value = $('utcOut').textContent; $('tz').value = '0'; $('show').value = $('localTz').value === 'local' ? 'local' : ($('localTz').value === '240' ? '240' : 'same'); render(); $('expr').scrollIntoView({ behavior: 'smooth' }); });
+  $('copyUtc').addEventListener('click', function () { copy($('utcOut').textContent, this); });
+  $('copyGh').addEventListener('click', function () { copy($('ghSnip').textContent, this); });
+  $('copyCt').addEventListener('click', function () { copy($('ctSnip').textContent, this); });
+  ['cmd', 'count'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  convert();
   ['expr', 'tz', 'show'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
   render();
 })();
